@@ -35,34 +35,6 @@
     },
     {
       "kind": "calendar#event",
-      "id": "796ru6m3auqs8ehvbb347h0ksi",
-      "status": "confirmed",
-      "htmlLink": "https://www.google.com/calendar/event?eid=Nzk2cnU2bTNhdXFzOGVodmJiMzQ3aDBrc2kgY183YWVhNzhhZjgwYmVlZjQzYmVlMjEyYTBlYzM1NzI2MmY0Y2NlYTI0ZTgwOWFhNWU1OTljYzk2OWUyYzFhMGM3QGc",
-      "created": "2025-11-09T01:16:21.000Z",
-      "summary": "The Christmas Express Party",
-      "description": "<p>Join us for The Christmas Express, our Polar Express-themed Christmas party! Wear your Christmas pajamas and bring a dish to share for the potluck. We&#x27;ll have a short worship, Christmas games, and an optional white elephant gift exchange ($25 maximum). Please RSVP by November 28. The exact address will be provided after RSVP, and a shared potluck list will be available to coordinate food.</p><p>&lt;https://forms.gle/4E1WdY6vYMMcvy3S9&gt;  </p>",
-      "creator": {
-        "email": "jordan@stillwaterstech.org"
-      },
-      "organizer": {
-        "email": "c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7@group.calendar.google.com",
-        "displayName": "On Purpose YA - Website",
-        "self": true
-      },
-      "start": {
-        "dateTime": "2026-12-05T18:00:00-05:00",
-        "timeZone": "America/New_York"
-      },
-      "end": {
-        "dateTime": "2026-12-05T21:00:00-05:00",
-        "timeZone": "America/New_York"
-      },
-      "transparency": "transparent",
-      "iCalUID": "796ru6m3auqs8ehvbb347h0ksi@google.com",
-      "eventType": "default"
-    },
-    {
-      "kind": "calendar#event",
       "id": "b37mq4btn6vmivuqbm30051hs4",
       "status": "confirmed",
       "htmlLink": "https://www.google.com/calendar/event?eid=YjM3bXE0YnRuNnZtaXZ1cWJtMzAwNTFoczQgY183YWVhNzhhZjgwYmVlZjQzYmVlMjEyYTBlYzM1NzI2MmY0Y2NlYTI0ZTgwOWFhNWU1OTljYzk2OWUyYzFhMGM3QGc",
