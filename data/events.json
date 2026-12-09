@@ -35,6 +35,34 @@
     },
     {
       "kind": "calendar#event",
+      "id": "a2d2f339d2734888b28965ac407bb826",
+      "status": "confirmed",
+      "htmlLink": "https://www.google.com/calendar/event?eid=YTJkMmYzMzlkMjczNDg4OGIyODk2NWFjNDA3YmI4MjYgY183YWVhNzhhZjgwYmVlZjQzYmVlMjEyYTBlYzM1NzI2MmY0Y2NlYTI0ZTgwOWFhNWU1OTljYzk2OWUyYzFhMGM3QGc",
+      "created": "2026-12-09T03:25:30.000Z",
+      "summary": "Calhoun Church Litter Pickup",
+      "description": "Let’s help out in our community! Join us for a morning of picking up litter and taking care of the roads around Calhoun. We’ll meet at Calhoun Seventh-day Adventist Church before heading out. Feel free to bring a friend!",
+      "location": "Calhoun Seventh-day Adventist Church",
+      "creator": {
+        "email": "jordan@stillwaterstech.org"
+      },
+      "organizer": {
+        "email": "c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7@group.calendar.google.com",
+        "displayName": "On Purpose YA - Website",
+        "self": true
+      },
+      "start": {
+        "dateTime": "2027-03-21T10:00:00-04:00",
+        "timeZone": "America/New_York"
+      },
+      "end": {
+        "dateTime": "2027-03-21T11:30:00-04:00",
+        "timeZone": "America/New_York"
+      },
+      "iCalUID": "a2d2f339d2734888b28965ac407bb826@google.com",
+      "eventType": "default"
+    },
+    {
+      "kind": "calendar#event",
       "id": "b37mq4btn6vmivuqbm30051hs4",
       "status": "confirmed",
       "htmlLink": "https://www.google.com/calendar/event?eid=YjM3bXE0YnRuNnZtaXZ1cWJtMzAwNTFoczQgY183YWVhNzhhZjgwYmVlZjQzYmVlMjEyYTBlYzM1NzI2MmY0Y2NlYTI0ZTgwOWFhNWU1OTljYzk2OWUyYzFhMGM3QGc",
