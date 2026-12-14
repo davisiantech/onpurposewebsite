@@ -1,61 +1,219 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFF9F0">
-  <meta name="description" content="A Christ-centered community of young adults in Calhoun, Georgia, growing in faith, doing life together, and serving our city.">
-  <link rel="canonical" href="https://onpurposeya.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="On Purpose | Calhoun SDA Young Adults">
-  <meta property="og:description" content="Young adults at Calhoun SDA Church. Saturday Bible study, friendships, and opportunities to serve.">
-  <meta property="og:image" content="https://onpurposeya.com/images/share-card-blue-ridge.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="On Purpose — Calhoun SDA Young Adults">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="On Purpose | Calhoun SDA Young Adults">
-  <meta name="twitter:description" content="Young adults at Calhoun SDA Church. Saturday Bible study, friendships, and opportunities to serve.">
-  <meta name="twitter:image" content="https://onpurposeya.com/images/share-card-blue-ridge.jpg">
-  <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
-  <title>On Purpose | Calhoun SDA Young Adults</title>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<nav class="nav" id="navbar" aria-label="Main navigation"><a class="wordmark" href="#top" aria-label="On Purpose home"><img src="images/brand-icon.svg?v=2" class="icon" alt="" width="60" height="60"><img src="images/brand-wordmark.svg?v=2" alt="On Purpose" width="848" height="228"></a><div class="nav-links"><a href="#new-here">New Here</a><a href="#about">About</a><a href="#beliefs">Beliefs</a><a href="#events">Events</a><a href="#gallery">Gallery</a></div><button id="menuButton" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">Menu</button></nav>
-<div class="mobile-menu" id="mobileMenu" hidden><button id="menuClose" type="button">Close menu</button><a href="#new-here">New Here</a><a href="#about">About</a><a href="#beliefs">Beliefs</a><a href="#events">Events</a><a href="#gallery">Gallery</a></div>
-<main id="main">
-  <header class="hero" id="top">
-    <picture class="hero-trails" aria-hidden="true"><source media="(max-width: 700px)" srcset="images/design/hero-trails-mobile.svg"><img src="images/design/hero-trails.svg" alt="" width="1440" height="600"></picture>
-    <div class="hero-inner shell"><h1><img class="hero-slogan" src="images/design/purpose-isnt-accidental.svg" alt="Purpose isn’t accidental" width="1295" height="1010" fetchpriority="high"></h1>
-      <div class="hero-community">
-        <figure class="hero-photo"><img id="heroImage" src="images/optimized/hero-2-640.webp" srcset="images/optimized/hero-2-640.webp 640w, images/optimized/hero-2-1200.webp 1200w" sizes="(max-width: 700px) 48vw, 350px" alt="On Purpose young adult community" width="1200" height="900" fetchpriority="high" decoding="async"></figure>
-        <p class="hero-intro">A community for adults 18–35 at Calhoun Seventh-day Adventist Church.</p>
-        <figure class="hero-companion"><img id="heroCompanion" src="images/optimized/hero-4-640.webp" srcset="images/optimized/hero-4-640.webp 640w, images/optimized/hero-4-1200.webp 1200w" sizes="(max-width: 700px) 38vw, 290px" alt="Young adults spending time together at On Purpose" width="1200" height="900" decoding="async"></figure>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f3e9" />
+    <meta
+      name="description"
+      content="A Christ-centered community of young adults in Calhoun, Georgia, growing in faith, doing life together, and serving our city."
+    />
+    <link rel="canonical" href="https://onpurposeya.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="On Purpose | Calhoun SDA Young Adults" />
+    <meta
+      property="og:description"
+      content="Young adults at Calhoun SDA Church. Saturday Bible study, friendships, and opportunities to serve."
+    />
+    <meta property="og:image" content="https://onpurposeya.com/images/share-card-blue-ridge.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="On Purpose — Calhoun SDA Young Adults" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="On Purpose | Calhoun SDA Young Adults" />
+    <meta
+      name="twitter:description"
+      content="Young adults at Calhoun SDA Church. Saturday Bible study, friendships, and opportunities to serve."
+    />
+    <meta name="twitter:image" content="https://onpurposeya.com/images/share-card-blue-ridge.jpg" />
+    <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=20" />
+    <title>On Purpose | Calhoun SDA Young Adults</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header id="top">
+      <nav>
+        <a href="#us">Who we are</a><a href="#life">Photos</a><a href="#week">Saturdays</a
+        ><a href="#events">Events</a><a href="#beliefs" class="extra">Our faith</a
+        ><a href="#hello">Say hello</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="cover">
+        <img src="images/design/campfire.webp" alt="" />
+        <div class="prints"></div>
+        <div class="welcome">
+          <h1>
+            <img src="images/design/mountain-light.svg" alt="" /><img
+              src="images/design/wordmark-light.svg"
+              alt="On Purpose"
+            />
+          </h1>
+          <p>We’re the young adults at Calhoun Seventh-day Adventist Church in northwest Georgia.</p>
+          <a href="#week">Join us Saturday at 10 AM ↓</a>
+        </div>
       </div>
-    </div>
-  </header>
-  <section class="home-highlights" id="next-event" aria-label="Our next event">
-    <img class="event-field" src="images/design/event-field.svg" alt="" width="1440" height="320" aria-hidden="true">
-    <div class="next-event shell"><p class="sr-only" id="countdown" aria-live="polite"></p><div id="featuredEvent"><p class="loading">Loading the next event…</p></div></div>
-  </section>
-  <section class="faith" id="beliefs" aria-labelledby="faithTitle"><div class="shell faith-inner"><div><h2 id="faithTitle">Our faith</h2><p>We’re Seventh-day Adventists. Jesus is at the center of our group as we study Scripture, keep the seventh-day Sabbath, and look forward to His return.</p></div><blockquote>“And we know that in all things God works for the good of those who love him, who have been called according to his purpose.”<cite>Romans 8:28</cite></blockquote></div></section>
-  <section class="sabbath shell" id="new-here" aria-labelledby="sabbathTitle"><div class="sabbath-info"><h2 id="sabbathTitle">Sabbath School</h2><p class="meeting-time">Saturdays at 10 AM</p><p>God’s Pantry · Calhoun SDA Church<br>1411 Rome Rd SW · Right-side entrance</p><p>No registration needed</p><a class="button" href="https://maps.google.com/?q=1411+Rome+Rd+SW,+Calhoun,+GA+30701" target="_blank" rel="noopener">Get directions</a></div><div class="current-study" id="currentStudy" hidden></div></section>
-  <section class="about" id="about" aria-label="Connect, Grow, Serve"><div class="about-inner"><article><h2>Connect</h2><p>Meals, games, and friendships that grow with time.</p></article><article><h2>Grow</h2><p>Study the Bible and learn to follow Jesus together.</p></article><article><h2>Serve</h2><p>Help our church and community with our time and abilities.</p></article></div></section>
-  <section class="events shell" id="events" aria-labelledby="eventsTitle"><div class="section-heading"><h2 id="eventsTitle">Upcoming events</h2><a class="quiet-link" href="webcal://calendar.google.com/calendar/ical/c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7%40group.calendar.google.com/public/basic.ics">Subscribe to Calendar</a></div><div id="eventList"><p class="loading">Loading upcoming events…</p></div></section>
-  <div class="subscription-fallback shell" id="subscriptionFallback" hidden><a class="quiet-link" href="webcal://calendar.google.com/calendar/ical/c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7%40group.calendar.google.com/public/basic.ics">Subscribe to Calendar</a></div>
-  <section class="gallery" id="gallery"><div class="shell gallery-inner"><div class="section-heading"><h2>Life on Purpose</h2><div class="social-links"><a class="quiet-link" href="https://instagram.com/onpurpose.ya" target="_blank" rel="noopener">@onpurpose.ya</a><a class="quiet-link" href="https://www.facebook.com/onpurpose.ya" target="_blank" rel="noopener">Facebook</a></div></div><div id="instagramGrid" class="gallery-grid"></div><p class="gallery-hint">Swipe to see the latest posts</p></div></section>
-</main>
-<footer>
-  <div class="footer-main"><img src="images/brand-footer-light.svg?v=2" alt="On Purpose — Calhoun SDA Young Adults" width="885" height="665"><div><h2>Get in touch</h2><a href="mailto:info@onpurposeya.com">info@onpurposeya.com</a><p>Calhoun, Georgia</p></div></div>
-  <div class="footer-bottom"><span>Designed for the Kingdom</span><p>© <span id="year"></span> On Purpose · A young adult ministry of <a href="https://calhounsdachurch.com">Calhoun SDA Church</a></p><nav aria-label="Footer navigation"><a href="https://instagram.com/onpurpose.ya" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/onpurpose.ya" target="_blank" rel="noopener">Facebook</a><a href="https://adventist.org">Seventh-day Adventist</a><a href="https://adventistgiving.org/donate/ANTFEG">Give</a><a href="privacy-policy/">Privacy</a></nav></div>
-</footer>
-<script src="scripts/event-utils.js?v=2" defer></script>
-<script src="scripts/studies.js?v=1" defer></script>
-<script src="script.js?v=17" defer></script>
-</body>
+      <section class="intro" id="us">
+        <span id="about" class="anchor"></span>
+        <figure>
+          <img
+            loading="lazy"
+            srcset="images/optimized/hero-1-640.webp 640w, images/optimized/hero-1-1200.webp 1200w"
+            sizes="(max-width:800px) 85vw, 40vw"
+            src="images/optimized/hero-1-1200.webp"
+            alt="Our young adult group gathered under string lights"
+          />
+          <figcaption>Hi from Calhoun, GA!</figcaption>
+        </figure>
+        <article>
+          <small>For ages 18–35</small>
+          <h2>Why <i>On Purpose?</i></h2>
+          <p>
+            You can sit a few pews away from someone for months and still have no idea how their week
+            went.
+          </p>
+          <p>
+            We want to know each other well enough to pick up that conversation on Tuesday. So we make
+            plans, from Friday night Bible studies to weekends in the mountains.
+          </p>
+          <p>
+            Our name comes back to Romans 8:28, where Paul writes about being called according to God’s
+            purpose. We believe Jesus calls us to make time for each other, study His Word and serve our
+            neighbors.
+          </p>
+          <p><strong>Connect. Grow. Serve.</strong></p>
+          <a href="#week">Join us on Saturday ↓</a>
+        </article>
+      </section>
+      <section id="life">
+        <span id="gallery" class="anchor"></span>
+        <div class="wrap">
+          <div class="albumtitle">
+            <h2>Life on Purpose</h2>
+            <a href="https://www.instagram.com/onpurpose.ya/" target="_blank" rel="noopener"
+              >@onpurpose.ya ↗</a
+            >
+            <div class="albumtools" hidden>
+              <button aria-label="Previous Instagram post">←</button><span class="position"></span
+              ><button aria-label="Next Instagram post">→</button>
+            </div>
+          </div>
+          <div id="posts" aria-live="polite"><p>Loading Instagram posts…</p></div>
+        </div>
+      </section>
+      <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#cd724d" d="M0 44Q152 98 321 52T712 58T1125 41T1440 48V120H0Z" />
+        <path fill="#22483f" d="M0 58Q145 116 338 67T736 72T1130 58T1440 55V120H0Z" />
+      </svg>
+      <div class="ink" id="week">
+        <span id="new-here" class="anchor"></span>
+        <section class="week">
+          <article>
+            <span class="hand">Saturdays at 10 AM</span>
+            <h2>Sabbath School</h2>
+            <p>
+              That’s what we call our weekly Bible study. For about 45 minutes, we read a passage
+              together and talk about the questions it raises. Jump in or just listen.
+            </p>
+            <p>
+              There’s no sign-up. If you’re coming on your own and would like to meet someone first,
+              <a style="display: inline" href="mailto:info@onpurposeya.com">send us a note</a>.
+            </p>
+            <div id="study"></div>
+          </article>
+          <div class="note">
+            <small>Your first Saturday</small>
+            <h3>Finding us</h3>
+            <p>Calhoun Seventh-day Adventist Church<br />1411 Rome Rd SW, Calhoun, GA 30701</p>
+            <a href="https://maps.google.com/?q=1411+Rome+Rd+SW,+Calhoun,+GA+30701">Open in Maps ↗</a>
+            <hr />
+            <strong>10 AM · Young adult Sabbath School</strong>
+            <p>For our Bible study, use the God’s Pantry entrance on the right side of the church.</p>
+            <strong>9 AM &amp; 11:10 AM · Church worship</strong>
+            <p>You can attend a worship service before or after our study.</p>
+            <a href="https://calhounsdachurch.com/">Church service information ↗</a>
+          </div>
+        </section>
+      </div>
+      <section id="events">
+        <h2>
+          Coming
+          <i
+            >up<svg viewBox="0 0 150 30" aria-hidden="true">
+              <path
+                d="M4 22Q50 1 145 10Q62 12 24 27"
+                fill="none"
+                stroke="#d88145"
+                stroke-width="5"
+                stroke-linecap="round"
+              /></svg
+          ></i>
+        </h2>
+        <div class="links">
+          <a
+            href="webcal://calendar.google.com/calendar/ical/c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7%40group.calendar.google.com/public/basic.ics"
+            >Subscribe to the calendar ↗</a
+          ><a
+            href="https://calendar.google.com/calendar/embed?src=c_7aea78af80beef43bee212a0ec357262f4ccea24e809aa5e599cc969e2c1a0c7%40group.calendar.google.com"
+            >View in Google Calendar ↗</a
+          >
+        </div>
+        <div id="schedule" aria-live="polite">Loading our calendar…</div>
+      </section>
+      <section id="beliefs">
+        <div class="wrap">
+          <h2>What we believe</h2>
+          <div>
+            <p>
+              We’re Seventh-day Adventists. We believe Jesus died for us, rose again and will come back.
+              That hope shapes how we spend our time and how we treat the people around us.
+            </p>
+            <p>
+              Every Saturday we set aside the seventh day as Sabbath. We rest from work, worship together
+              and make time for God and one another.
+            </p>
+            <p>
+              We turn to the Bible to learn who Jesus is and how to follow Him. You’re welcome to read
+              with us, whether you grew up in church or are opening a Bible for the first time.
+            </p>
+            <a href="https://adventist.org/beliefs/">Explore Seventh-day Adventist beliefs ↗</a>
+          </div>
+        </div>
+        <img src="images/design/ridge.svg" class="ridge" alt="" />
+      </section>
+    </main>
+    <footer id="hello">
+      <img src="images/brand-footer-light.svg" alt="On Purpose" />
+      <div>
+        <p>Say hello</p>
+        <a href="mailto:info@onpurposeya.com">info@onpurposeya.com</a>
+      </div>
+      <div class="social">
+        <a href="https://instagram.com/onpurpose.ya">Instagram ↗</a
+        ><a href="https://www.facebook.com/onpurpose.ya">Facebook ↗</a
+        ><a href="https://calhounsdachurch.com">Calhoun SDA Church ↗</a>
+      </div>
+      <div class="advent">
+        <a href="https://adventlinkapp.com/">Follow us on AdventLink ↗</a
+        ><strong>On Purpose Young Adults (@onpurpose.ya)</strong>
+      </div>
+      <div class="end">
+        <span>Designed for the Kingdom</span>
+        <div class="social">
+          <a
+            class="donate"
+            href="https://adventistgiving.org/donate/ANTFEG"
+            target="_blank"
+            rel="noopener"
+            aria-label="Donate through AdventistGiving (opens in a new tab)"
+            >Donate ↗</a
+          ><a href="privacy-policy/">Privacy</a>
+        </div>
+      </div>
+    </footer>
+    <script src="scripts/event-utils.js"></script>
+    <script src="scripts/studies.js"></script>
+    <script src="script.js?v=20"></script>
+  </body>
 </html>

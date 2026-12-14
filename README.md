@@ -1,36 +1,12 @@
 # On Purpose website
 
-The official logos use the October 2026 Blue Ridge identity. The page
-palette adds warm cream, peach, golden yellow, and a deeper blue, with Fraunces headings and Inter body text. The main slogan uses the original
-vector artwork in `images/design/purpose-isnt-accidental.svg`, with the small
-wordmark removed from its bottom.
-The opening uses two optimized community photos with lightweight vector trails.
-The next calendar event is automatically featured in the curved yellow field.
-The complete calendar below includes every upcoming event, including that
-featured event, with no fixed count limit. Venue/city labels link to full map
-addresses; events without locations omit the location line. Recognized forms and registration
-URLs get RSVP labels; other links get More info.
-Calendar descriptions show a short
-excerpt with Read more / Read less for longer descriptions. More info continues
-to open registration when present, or the Google Calendar event otherwise.
+Serve the repository root with `python3 -m http.server --bind 127.0.0.1` to preview both pages. The homepage reads the hourly GitHub Actions snapshots in `data/` for events, studies and Instagram. Feed credentials stay in Actions.
 
-## Community photo performance
+Tag a caption with `#flyer`, `#announcement` or `#noheader` to keep it in the Instagram gallery but out of the two opening photos. The campfire background is stored separately in `images/design/` so feed rotation cannot remove it.
 
-Original `images/hero-*` photos are kept as source files. Visitors receive the
-640px or 1200px WebP versions in `images/optimized/`, with responsive image sizes
-and a small initial fallback. To add or replace a community photo, keep the
-`hero-N` naming pattern and run `node scripts/optimize-photos.js` with `cwebp`
-installed (`brew install webp` on macOS). Commit the resulting variants along
-with the originals. The normal sync discovers optimized variants automatically;
-photos without variants still work using their source image.
+The calendar uses registration links first, then an event website, then Google Calendar. Long descriptions expand with Read more. The weekly Sabbath School invitation is independent of the calendar. The active study uses the date in Calhoun.
 
-The live static website is served from this repository root. Open `index.html`
-locally or serve the repository and visit `/`.
-
-Brand assets live in `images/`; rotating community photos are listed in
-`data/heroes.json`; calendar and Instagram data are stored in `data/`. GitHub
-Actions refreshes those files hourly through `scripts/sync.js`. Before a commit,
-run `node scripts/sync.js` with `API_EVENTS_URL` and `API_INSTA_URL` configured.
+Both pages share `style.css` and the ridge illustration. Keep their footer links in sync.
 
 ## Sync troubleshooting
 

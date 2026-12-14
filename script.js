@@ -1,169 +1,255 @@
-// Pick lightweight responsive photos from the maintained community photo bank.
-async function loadHero(){
-  const image=document.querySelector('#heroImage');
-  if(!image)return;
-  try{
-    const response=await fetch('data/heroes.json',{cache:'no-store'});
-    if(!response.ok)return;
-    const photos=await response.json();
-    const valid=Array.isArray(photos)?photos.filter(src=>typeof src==='string'&&/^images\/(?:optimized\/)?hero-\d+(?:-1200)?\.(jpe?g|png|webp)$/i.test(src)):[];
-    if(!valid.length)return;
-    const index=Math.floor(Math.random()*valid.length);
-    const companion=document.querySelector('#heroCompanion');
-    for(const [target,src] of [[image,valid[index]],[companion,valid[(index+2)%valid.length]]]){
-      if(!target||target.getAttribute('srcset')?.includes(src))continue;
-      const candidate=new Image();
-      candidate.decoding='async';
-      candidate.sizes=target.sizes;
-      const srcset=src.includes('/optimized/')?`${src.replace('-1200.webp','-640.webp')} 640w, ${src} 1200w`:'';
-      candidate.onload=()=>{target.srcset=srcset;target.src=src};
-      if(srcset)candidate.srcset=srcset;
-      candidate.src=src;
-    }
-  }catch(_){/* Keep the optimized fallback photos. */}
+const root = new URL("./", document.baseURI);
+const zone = "America/New_York";
+const $ = (selector) => document.querySelector(selector);
+function el(tag, text) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  return node;
 }
-loadHero();
+function link(url, label) {
+  const safe = OnPurposeEvents.safeURL(url);
+  if (!safe) return document.createTextNode("");
+  return Object.assign(el("a", label), { href: safe, target: "_blank", rel: "noopener" });
+}
+async function getFeed(name) {
+  const res = await fetch(new URL("data/" + name + ".json", root), {
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw Error(name);
+  return res.json();
+}
+async function study() {
+  const s = OnPurposeStudies.activeStudy(await getFeed("studies"));
+  const target = $("#study");
+  target.replaceChildren();
+  if (s)
+    target.append(
+      el("h3", s.title),
+      el("p", s.description),
+      link(s.material_url, "Read the study guide ↗"),
+    );
+}
+function displayDate(e) {
+  const allDay = !!e.start.date;
+  const opts = { timeZone: allDay ? "UTC" : zone };
+  const start = new Date(e.start.date || e.start.dateTime);
+  const end = new Date(+new Date(e.end.date || e.end.dateTime) - (allDay ? 86400000 : 0));
 
-const eventList=document.querySelector('#eventList');
-const countdown=document.querySelector('#countdown');
-document.querySelector('#year').textContent=new Date().getFullYear();
-
-const menu=document.querySelector('#mobileMenu');
-const menuButton=document.querySelector('#menuButton');
-const menuClose=document.querySelector('#menuClose');
-let lastFocused;
-function openMenu(){lastFocused=document.activeElement;menu.hidden=false;menuButton.setAttribute('aria-expanded','true');menuButton.setAttribute('aria-label','Close menu');document.body.style.overflow='hidden';document.querySelector('main').inert=true;document.querySelector('footer').inert=true;menu.querySelector('a').focus()}
-function closeMenu(){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open menu');document.body.style.overflow='';document.querySelector('main').inert=false;document.querySelector('footer').inert=false;lastFocused?.focus()}
-menuButton.addEventListener('click',()=>menu.hidden?openMenu():closeMenu());
-menuClose.addEventListener('click',closeMenu);
-menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
-document.addEventListener('keydown',event=>{
-  if(menu.hidden)return;
-  if(event.key==='Escape')closeMenu();
-  if(event.key==='Tab'){
-    const items=[...menu.querySelectorAll('button,a[href]')];
-    const first=items[0],last=items[items.length-1];
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  const clock = new Intl.DateTimeFormat("en-US", {
+    ...opts,
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+  const time = el("time");
+  const weekday = new Intl.DateTimeFormat("en-US", { ...opts, weekday: "short" });
+  const year = new Intl.DateTimeFormat("en-US", { ...opts, year: "numeric" });
+  const dates = new Intl.DateTimeFormat("en-US", { ...opts, month: "short", day: "numeric" });
+  const label =
+    year.format(start) === year.format(end)
+      ? dates.formatRange(start, end)
+      : dates.format(start) + " – " + dates.format(end);
+  time.append(
+    el("strong", weekday.formatRange(start, end) + " · " + year.formatRange(start, end)),
+    label,
+  );
+  time.dateTime = e.start.date || e.start.dateTime;
+  if (!allDay) time.append(el("sub", clock.formatRange(start, end)));
+  return time;
+}
+let nextDescription = 0;
+const sizes = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    const toggle = target.nextElementSibling;
+    const limit = 3 * parseFloat(getComputedStyle(target).lineHeight);
+    const long = target.scrollHeight > limit + 1;
+    toggle.hidden = !long;
+    target.classList.toggle("short", long && toggle.getAttribute("aria-expanded") === "false");
   }
 });
-addEventListener('resize',()=>{if(innerWidth>700&&!menu.hidden)closeMenu()});
-addEventListener('scroll',()=>document.querySelector('#navbar').classList.toggle('scrolled',scrollY>30),{passive:true});
-
-const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-function parseDescription(html=''){
-  const holder=document.createElement('div');
-  holder.innerHTML=html.replace(/<\/(?:p|div|li)>|<br\s*\/?>/gi,' ');
-  const candidates=[...holder.querySelectorAll('a[href]')].map(node=>node.getAttribute('href'));
-  candidates.push(...(holder.textContent.match(/https?:\/\/[^\s<>]+/gi)||[]));
-  const links=candidates.map(value=>OnPurposeEvents.safeURL(value)).filter(Boolean);
-  const link=links.find(OnPurposeEvents.isRegistrationURL)||links[0]||null;
-  holder.querySelectorAll('a').forEach(node=>node.remove());
-  const plain=holder.textContent.replace(/https?:\/\/[^\s]+/gi,'').replace(/(?:website|more info|learn more)\s*:\s*/gi,'').replace(/\s+/g,' ').trim();
-  return {description:plain,link};
-}
-function startOfDay(date){const d=new Date(date);d.setHours(0,0,0,0);return d}
-function formatDateRange(event,start){if(event.start.dateTime)return start.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · '+start.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});const end=new Date(event.end.date+'T00:00:00');end.setDate(end.getDate()-1);const startLabel=start.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});if(end.getTime()===start.getTime())return startLabel+' · All day';return `${startLabel} – ${end.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}`}
-function eventSchema(event,description,link){
-  const schema={'@context':'https://schema.org','@type':'Event',name:event.summary,startDate:event.start.dateTime||event.start.date,endDate:event.end.dateTime||event.end.date,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',description:description||event.summary,url:link||event.htmlLink,organizer:{'@type':'Organization',name:'On Purpose Young Adults',url:'https://onpurposeya.com'}};
-  if(event.location){const place=OnPurposeEvents.locationDetails(event.location);schema.location={'@type':'Place',name:place.label,address:place.address}}
+function eventSchema(event, description, link) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.summary,
+    startDate: event.start.dateTime || event.start.date,
+    endDate: event.end.dateTime || event.end.date,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: description || event.summary,
+    url: link || event.htmlLink,
+    organizer: {
+      "@type": "Organization",
+      name: "On Purpose Young Adults",
+      url: "https://onpurposeya.com",
+    },
+  };
+  if (event.location) {
+    const place = OnPurposeEvents.locationDetails(event.location);
+    schema.location = { "@type": "Place", name: place.label, address: place.address };
+  }
   return schema;
 }
-function descriptionPreview(description,limit=200){
-  if(description.length<=limit)return description;
-  const cut=description.slice(0,limit);
-  const sentences=[...cut.matchAll(/[.!?](?=\s|$)/g)];
-  const sentenceEnd=sentences.at(-1)?.index;
-  if(sentenceEnd>limit*.65)return cut.slice(0,sentenceEnd+1);
-  const lastSpace=cut.lastIndexOf(' ');
-  return cut.slice(0,lastSpace>limit*.7?lastSpace:limit).trimEnd()+'…';
-}
-function renderEvent(event,index,featured=false){
-  const {description,link}=parseDescription(event.description);
-  const destination=link||event.htmlLink;
-  const detailsId=`event-details-${index}`;
-  const preview=descriptionPreview(description,featured?130:200);
-  const more=preview!==description;
-  const details=description?`<p class="event-description" id="${detailsId}" data-preview="${escapeHTML(preview)}" data-full="${escapeHTML(description)}">${escapeHTML(preview)}</p>${more?`<button class="event-read-more" type="button" aria-expanded="false" aria-controls="${detailsId}" aria-label="Read more about ${escapeHTML(event.summary)}">Read more</button>`:''}`:'';
-  const label=link&&OnPurposeEvents.isRegistrationURL(link)?'RSVP':'More info';
-  const action=`<a class="button event-button" href="${escapeHTML(destination)}" target="_blank" rel="noopener" aria-label="${label} for ${escapeHTML(event.summary)}">${label}</a>`;
-  const place=OnPurposeEvents.locationDetails(event.location);
-  const location=place.address?`<a class="event-location" href="https://maps.google.com/?q=${encodeURIComponent(place.address)}" target="_blank" rel="noopener" aria-label="Get directions to ${escapeHTML(place.address)}">${escapeHTML(place.label)}</a>`:'';
-  const heading=featured?'h2':'h3';
-  const date=featured?'':`<div class="date-tile" aria-hidden="true"><span class="month">${event.startObject.toLocaleDateString('en-US',{month:'short'})}</span><span class="day">${event.startObject.getDate()}</span></div>`;
-  return `<article class="event-card${featured?' event-featured':''}">${date}<div class="event-copy"><p class="event-meta">${escapeHTML(formatDateRange(event,event.startObject))}</p><${heading}>${escapeHTML(event.summary)}</${heading}>${location}${details}</div><div class="event-actions">${action}</div></article>`;
-}
-async function loadEvents(){
-  const featured=document.querySelector('#featuredEvent');
-  const moreSection=document.querySelector('#events');
-  const fallback=document.querySelector('#subscriptionFallback');
-  try{
-    const response=await fetch('data/events.json',{cache:'no-store'});
-    if(!response.ok)throw new Error('events unavailable');
-    const data=await response.json();
-    const now=new Date();
-    const events=OnPurposeEvents.upcomingEvents(data.items,now);
-    if(!events.length){
-      const message='<p class="loading">No events are currently scheduled. Follow us on Instagram for the latest updates.</p>';
-      if(featured)featured.innerHTML=message;else eventList.innerHTML=message;
-      if(moreSection)moreSection.hidden=true;
-      if(fallback)fallback.hidden=false;
-      return;
-    }
-    const dayCount=Math.max(0,Math.ceil((startOfDay(events[0].startObject)-startOfDay(now))/86400000));
-    countdown.textContent=dayCount===0?'Our next event is today':`Next event in ${dayCount} day${dayCount===1?'':'s'}`;
-    if(featured){
-      featured.innerHTML=renderEvent(events[0],'featured',true);
-      eventList.innerHTML=events.map((event,i)=>renderEvent(event,i)).join('');
-      if(moreSection)moreSection.hidden=false;
-      if(fallback)fallback.hidden=true;
-    }else eventList.innerHTML=events.map((event,i)=>renderEvent(event,i)).join('');
-    const schema=document.createElement('script');
-    schema.type='application/ld+json';
-    schema.textContent=JSON.stringify(events.map(event=>{const parsed=parseDescription(event.description);return eventSchema(event,parsed.description,parsed.link)}));
-    document.head.append(schema);
-  }catch(error){
-    const message='<p class="loading">We couldn’t load the calendar right now. <a href="https://instagram.com/onpurpose.ya">Check Instagram for the latest events.</a></p>';
-    if(featured){featured.innerHTML=message;if(moreSection)moreSection.hidden=true;if(fallback)fallback.hidden=false}
-    else eventList.innerHTML=message;
+function eventRow(e, schemas) {
+  const row = el("div"),
+    info = el("div");
+  row.className = "event";
+  info.append(el("b", e.summary));
+  if (e.location) info.append(el("address", e.location));
+  const body = new DOMParser().parseFromString(
+    (e.description || "").replace(/<\/?(?:p|div|br|li)\b[^>]*>/gi, "\n"),
+    "text/html",
+  ).body;
+  const urls = new Set();
+  for (const a of body.querySelectorAll("a[href]")) {
+    const href = OnPurposeEvents.safeURL(a.getAttribute("href"));
+    if (href) urls.add(href);
   }
+  const plain = body.textContent
+    .replace(/https?:\/\/[^\s<>]+/gi, (value) => {
+      const url = OnPurposeEvents.safeURL(value.replace(/[.,;!]$/, ""));
+      if (url) urls.add(url);
+      return "";
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain) {
+    const description = el("p", plain),
+      toggle = el("button", "Read more");
+    description.id = "description-" + ++nextDescription;
+    toggle.className = "more";
+    toggle.hidden = true;
+    toggle.setAttribute("aria-controls", description.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.onclick = () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Read less" : "Read more";
+      description.classList.toggle("short", !open);
+    };
+    info.append(description, toggle);
+  }
+  const registration = [...urls].find(OnPurposeEvents.isRegistrationURL);
+  const destination = registration || [...urls][0] || e.htmlLink;
+  if (destination) info.append(link(destination, registration ? "RSVP ↗" : "More info ↗"));
+  row.append(displayDate(e), info);
+  schemas.push(eventSchema(e, plain, destination));
+  return row;
 }
-document.addEventListener('click',event=>{
-  const button=event.target.closest('.event-read-more');
-  if(!button)return;
-  const details=document.getElementById(button.getAttribute('aria-controls'));
-  const isOpen=button.getAttribute('aria-expanded')==='true';
-  button.setAttribute('aria-expanded',String(!isOpen));
-  button.textContent=isOpen?'Read more':'Read less';
-  button.setAttribute('aria-label',`${isOpen?'Read more':'Read less'} about ${button.closest('article').querySelector('h2,h3').textContent}`);
-  details.textContent=isOpen?details.dataset.preview:details.dataset.full;
-});
-async function loadInstagram(){
-  const grid=document.querySelector('#instagramGrid');
-  try{
-    const response=await fetch('data/instagram.json',{cache:'no-store'});
-    if(!response.ok)throw new Error('gallery unavailable');
-    const data=await response.json();
-    grid.innerHTML=data.data.slice(0,4).map(post=>{
-      const caption=(post.caption||'').split('\n').find(line=>line.trim())||'';
-      const clean=caption.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0E\uFE0F\u200D]/gu,'').trim();
-      const short=clean.length>100?clean.slice(0,clean.lastIndexOf(' ',100))+'…':clean;
-      return `<a class="gallery-item" href="${escapeHTML(post.permalink)}" target="_blank" rel="noopener" aria-label="Instagram post: ${escapeHTML(clean||'On Purpose community')}"><figure><img src="${escapeHTML(post.media_url)}" alt="${escapeHTML(clean||'On Purpose community')}" width="720" height="720" loading="lazy" decoding="async">${short?`<figcaption>${escapeHTML(short)}</figcaption>`:''}</figure></a>`;
-    }).join('');
-  }catch(error){grid.innerHTML='<p>Follow <a href="https://instagram.com/onpurpose.ya">@onpurpose.ya</a> to see life in our community.</p>'}
+async function calendar() {
+  const { items } = await getFeed("events");
+  if (!Array.isArray(items)) throw Error("events");
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date());
+  const schemas = [];
+  const rows = items
+    .filter(
+      (e) =>
+        e.status !== "cancelled" &&
+        e.start &&
+        e.end &&
+        (e.end.date ? e.end.date > today : Date.parse(e.end.dateTime) > Date.now()),
+    )
+    .sort(
+      (a, b) =>
+        Date.parse(a.start.date || a.start.dateTime) - Date.parse(b.start.date || b.start.dateTime),
+    )
+    .flatMap((e) => {
+      try {
+        return [eventRow(e, schemas)];
+      } catch {
+        return [];
+      }
+    });
+  const metadata = $("#event-schema") || el("script");
+  metadata.type = "application/ld+json";
+  metadata.id = "event-schema";
+  metadata.textContent = JSON.stringify(schemas);
+  document.head.append(metadata);
+  sizes.disconnect();
+  $("#schedule").replaceChildren(
+    ...(rows.length ? rows : [el("p", "No upcoming events are listed right now.")]),
+  );
+  document.querySelectorAll(".event p").forEach((node) => sizes.observe(node));
 }
-loadEvents();loadInstagram();
-
-async function loadStudy(){
-  const container=document.querySelector('#currentStudy');
-  try{
-    const response=await fetch('data/studies.json');
-    if(!response.ok)return;
-    const study=OnPurposeStudies.activeStudy(await response.json());
-    if(!study)return;
-    const link=OnPurposeStudies.safeURL(study.material_url);
-    container.innerHTML=`<h3>${escapeHTML(study.title)}</h3>${study.description?`<p>${escapeHTML(study.description)}</p>`:''}${link?`<a class="quiet-link" href="${escapeHTML(link)}" target="_blank" rel="noopener">Study material</a>`:''}`;
-    container.hidden=false;
-  }catch(_){/* The weekly Sabbath School invitation remains available. */}
+// Tags affect only the two header prints. Keep the full feed in the gallery.
+function headerPhotos(posts) {
+  const skip = /(?:^|[^\p{L}\p{M}\p{N}_])#(?:flyer|announcement|noheader)(?![\p{L}\p{M}\p{N}_])/iu;
+  return posts.filter((post) => !skip.test(post.caption)).slice(0, 2);
 }
-loadStudy();
+let current = 0;
+async function instagram() {
+  const { data } = await getFeed("instagram");
+  const posts = [];
+  for (const p of data) {
+    try {
+      const url = new URL(p.permalink),
+        src = new URL(p.thumbnail_url?.startsWith("images/") ? p.thumbnail_url : p.media_url, root);
+      if (
+        !["www.instagram.com", "instagram.com"].includes(url.hostname) ||
+        url.protocol !== "https:" ||
+        src.origin !== root.origin ||
+        !src.pathname.startsWith("/images/instagram/")
+      )
+        continue;
+      posts.push({
+        url: url.href,
+        src: src.href,
+        caption: (p.caption || "").trim(),
+        date: new Date((p.timestamp || "").replace(/([+-]\d\d)(\d\d)$/, "$1:$2")),
+      });
+    } catch {
+      continue;
+    }
+  }
+  if (!posts.length) throw Error("instagram");
+  posts.sort((a, b) => b.date - a.date);
+  const grid = $("#posts"),
+    feature = el("div"),
+    controls = $(".albumtools");
+  feature.className = "feature";
+  function photo(p) {
+    const image = new Image();
+    image.alt = p.caption.split("\n")[0] || "Instagram photo";
+    image.src = p.src;
+    return image;
+  }
+  function show(i) {
+    current = (i + posts.length) % posts.length;
+    const p = posts[current],
+      copy = el("div"),
+      a = link(p.url);
+    a.append(photo(p));
+    if (!isNaN(p.date))
+      copy.append(el("time", p.date.toLocaleDateString("en-US", { timeZone: zone, dateStyle: "long" })));
+    copy.append(el("p", p.caption), link(p.url, "Open on Instagram ↗"));
+    feature.replaceChildren(a, copy);
+    controls.querySelector(".position").textContent = current + 1 + " of " + posts.length;
+  }
+  const covers = headerPhotos(posts).map((p) => {
+    const a = link(p.url),
+      img = photo(p);
+    img.onerror = () => a.remove();
+    a.append(img);
+    return a;
+  });
+  $(".prints").replaceChildren(...covers);
+  grid.replaceChildren(feature);
+  controls.hidden = posts.length < 2;
+  controls
+    .querySelectorAll("button")
+    .forEach((b, i) => (b.onclick = () => show(current + (i ? 1 : -1))));
+  show(current);
+}
+function refresh() {
+  calendar().catch(() => {
+    if (!$("#schedule .event"))
+      $("#schedule").textContent = "View upcoming dates in Google Calendar above.";
+  });
+  study().catch(() => {});
+  instagram().catch(() => {
+    if (!$("#posts a")) $("#posts").textContent = "Visit @onpurpose.ya above to see our latest photos.";
+  });
+}
+refresh();
+setInterval(refresh, 3600000);
